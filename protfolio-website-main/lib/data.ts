@@ -53,8 +53,8 @@ export const experience: Experience[] = [
     period: "May – Jun 2026",
     points: [
       "Built an edge-AI traffic management system on the TDA4VM with an RF mesh network, placing 2nd among 45+ teams.",
-      "Developed C++ state-machine and RL-based adaptive signal control, cutting average wait time by 24% and raising throughput by 28.7% against a fixed-timer signal.",
-      "Engineered fault-tolerant control software that cut emergency-vehicle delay by 84% versus the fixed-timer baseline through adaptive signal priority.",
+      "Developed C++ state-machine and RL-based adaptive signal control, cutting average wait time by 24% and raising throughput by 28.7% against a fixed-timer signal in simulation.",
+      "Engineered fault-tolerant control software that cut emergency-vehicle delay by 84% versus the fixed-timer baseline in simulation, through adaptive signal priority.",
     ],
     stack: ["C++", "TDA4VM", "Reinforcement Learning", "FSM", "RF Mesh"],
     links: [{ label: "Traffic simulation", href: "https://smart-junction.vercel.app" }],
@@ -86,16 +86,16 @@ export const projects: Project[] = [
     badge: "Bronze medal",
     award: true,
     summary:
-      "Fine-tuned Hibiki-Zero 3B for real-time Hindi→English speech translation, served from a low-latency GPU inference server.",
+      "Team project fine-tuning Hibiki-Zero 3B for real-time Hindi→English speech translation. I owned supervised fine-tuning, the Hindi forced aligner, and the inference server.",
     stack: ["PyTorch", "SFT", "GRPO", "WebSockets", "Docker"],
     highlights: [
-      "SFT, GRPO, and Best-of-N distillation lifted phone-number accuracy from 32% to 91% and spoken-entity accuracy from 72.9% to 85.7%",
-      "Word-level Hindi forced aligner over 148.9 h of audio raised 50 ms boundary accuracy from 63% to 83%",
-      "WebSocket inference server processes each 80 ms audio frame in 35.9 ms on an H100",
+      "Ran the supervised fine-tuning stage; with the team's GRPO and Best-of-N distillation on top, phone-number accuracy rose from 32% to 91% and spoken-entity accuracy from 72.9% to 85.7%",
+      "Built a word-level Hindi forced aligner over 148.9 h of audio, raising 50 ms boundary accuracy from 63% to 83%",
+      "Built the Dockerized WebSocket inference server: 35.9 ms to process each 80 ms audio frame on an H100",
     ],
     icon: "speech",
     hue: 30,
-    metric: { value: "32% → 91%", label: "phone-number accuracy" },
+    metric: { value: "32% → 91%", label: "phone-number accuracy, team result" },
     links: [
       {
         label: "Live demo",
