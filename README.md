@@ -10,7 +10,7 @@ Personal portfolio of **Radhika Goel**, an Electrical Engineering undergraduate 
 
 - **Hero:** headline, résumé link, and four results up front (Inter-IIT bronze, 2nd of 45+ at TI WiSH, top 1.5% in Google's Big Code Challenge, NXP Women in Tech).
 - **Experience:** Texas Instruments WiSH program and the incoming Digital Internship.
-- **Projects:** four featured cards, each led by its key number:
+- **Projects:** four featured cards:
   - Streaming Hindi→English speech translation (Inter-IIT 15.0 bronze), with a live demo.
   - Real-time voice packet recovery with Reed–Solomon FEC.
   - A C++ limit order book engine.
@@ -52,7 +52,7 @@ npm run typecheck  # TypeScript
 
 All text is in [`protfolio-website-main/lib/data.ts`](protfolio-website-main/lib/data.ts): profile and links, stats, experience, projects, skills, leadership, honors, and education. Edit that file and the page updates; the components don't need changes.
 
-- **New project:** add an entry to `projects` (featured cards) or `moreProjects` (the "Also built" row). For featured cards, `metric` is the big number on the cover, `icon` picks the cover glyph, `hue` (0–360) tints it, and `badge`/`award` add a tag such as "Bronze medal".
+- **New project:** add an entry to `projects` (featured cards) or `moreProjects` (the "Also built" row). For featured cards, `icon` picks the cover glyph, `hue` (0–360) tints the cover, and `badge`/`award` add a tag such as "Bronze medal".
 - **New skill:** add a name to a group in `skillGroups`.
 - **Resume:** update `profile.resumeUrl`.
 - **Photo:** replace `public/images/radhika.jpg` (a portrait, about 4:5).

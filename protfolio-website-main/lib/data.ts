@@ -74,7 +74,6 @@ export type Project = {
   highlights: string[];
   icon: ProjectIcon;
   hue: number;
-  metric: { value: string; label: string };
   links: { label: string; href: string; type: "live" | "code" }[];
 };
 
@@ -95,7 +94,6 @@ export const projects: Project[] = [
     ],
     icon: "speech",
     hue: 30,
-    metric: { value: "32% → 91%", label: "phone-number accuracy, team result" },
     links: [
       {
         label: "Live demo",
@@ -118,7 +116,6 @@ export const projects: Project[] = [
     ],
     icon: "signal",
     hue: 200,
-    metric: { value: "< 1%", label: "frame loss on a 5.4%-loss network" },
     links: [
       { label: "Source", href: "https://github.com/coderadG/plivo-systems-2024EE10789", type: "code" },
     ],
@@ -136,7 +133,6 @@ export const projects: Project[] = [
     ],
     icon: "chart",
     hue: 150,
-    metric: { value: "679 ns", label: "per mid-quote output, down from 3,100 ns" },
     links: [],
   },
   {
@@ -153,7 +149,6 @@ export const projects: Project[] = [
     ],
     icon: "globe",
     hue: 250,
-    metric: { value: "54 courses", label: "and 258 study resources indexed" },
     links: [{ label: "Visit site", href: "https://ees.iitd.ac.in/", type: "live" }],
   },
 ];

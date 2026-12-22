@@ -24,7 +24,7 @@ npm run typecheck  # TypeScript
 
 All text lives in [`lib/data.ts`](lib/data.ts): profile and links, hero stats, experience, projects, skills, leadership, honors, and education. Edit that file and the page updates. You don't need to touch the components.
 
-- **New project:** add an entry to `projects` (featured cards) or `moreProjects` (the "Also built" row). For featured cards, `metric` is the big number on the cover, `icon` picks the cover glyph, `hue` (0–360) tints it, and `badge`/`award` add a tag such as "Bronze medal".
+- **New project:** add an entry to `projects` (featured cards) or `moreProjects` (the "Also built" row). For featured cards, `icon` picks the cover glyph, `hue` (0–360) tints the cover, and `badge`/`award` add a tag such as "Bronze medal".
 - **New skill:** add a name to a group in `skillGroups`.
 - **Resume:** update `profile.resumeUrl`.
 - **Photo:** replace `public/images/radhika.jpg` (portrait, about 4:5).

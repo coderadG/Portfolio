@@ -90,7 +90,7 @@ export function Hero() {
               )}
             >
               <dt className="order-2 text-xs leading-snug text-muted-foreground sm:text-sm">{stat.label}</dt>
-              <dd className="order-1 text-2xl font-semibold tracking-tight text-brand sm:text-3xl">{stat.value}</dd>
+              <dd className="order-1 text-2xl font-semibold tracking-tight sm:text-3xl">{stat.value}</dd>
             </div>
           ))}
         </dl>

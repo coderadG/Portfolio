@@ -33,26 +33,20 @@ function Cover({ project }: { project: Project }) {
   const tint = `oklch(0.72 0.14 ${project.hue})`;
   return (
     <div
-      className="relative h-36 overflow-hidden border-b border-border"
+      className="relative h-40 overflow-hidden border-b border-border"
       style={{
         background: `radial-gradient(120% 120% at 0% 0%, color-mix(in oklch, ${tint} 28%, transparent), transparent 60%), radial-gradient(80% 100% at 100% 100%, color-mix(in oklch, ${tint} 14%, transparent), transparent 70%)`,
       }}
     >
       <div aria-hidden className="bg-grid absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-      <div className="relative flex h-full items-end justify-between gap-4 p-5 sm:p-6">
-        <div className="min-w-0">
-          <p className="text-3xl font-semibold tracking-tight sm:text-4xl" style={{ color: tint }}>
-            {project.metric.value}
-          </p>
-          <p className="mt-1 text-sm text-foreground/80">{project.metric.label}</p>
+      <div className="relative flex h-full items-end justify-between p-5">
+        <div
+          className="grid size-12 place-items-center rounded-xl border bg-background/60 backdrop-blur transition-transform duration-500 group-hover:-translate-y-1"
+          style={{ borderColor: `color-mix(in oklch, ${tint} 40%, transparent)`, color: tint }}
+        >
+          <Icon className="size-6" />
         </div>
-        <div className="flex shrink-0 flex-col items-end gap-2">
-          <div
-            className="grid size-10 place-items-center rounded-xl border bg-background/60 backdrop-blur"
-            style={{ borderColor: `color-mix(in oklch, ${tint} 40%, transparent)`, color: tint }}
-          >
-            <Icon className="size-5" />
-          </div>
+        <div className="flex flex-col items-end gap-2">
           {project.badge && (
             <span
               className={cn(
@@ -66,6 +60,9 @@ function Cover({ project }: { project: Project }) {
               {project.badge}
             </span>
           )}
+          <span className="text-right font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
+            {project.kind}
+          </span>
         </div>
       </div>
     </div>
@@ -77,7 +74,7 @@ export function Projects() {
     <Section
       id="projects"
       eyebrow="Projects"
-      title="Selected work"
+      title="Things I've built"
     >
       <div className="grid gap-6 md:grid-cols-2">
         {projects.map((project, i) => (
@@ -85,11 +82,9 @@ export function Projects() {
             <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card/60 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-xl hover:shadow-black/30">
               <Cover project={project} />
               <div className="flex flex-1 flex-col p-6">
-                <p className="font-mono text-xs text-muted-foreground">
-                  {project.kind} · {project.period}
-                </p>
+                <p className="font-mono text-xs text-muted-foreground">{project.period}</p>
                 <h3 className="mt-1 text-xl font-semibold tracking-tight text-balance">{project.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-foreground/75">{project.summary}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.summary}</p>
 
                 <ul className="mt-5 space-y-2.5 text-sm">
                   {project.highlights.map((h) => (
