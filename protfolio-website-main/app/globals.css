@@ -175,3 +175,27 @@
   opacity: 1;
   transform: none;
 }
+
+@media print {
+  @page {
+    margin: 0;
+  }
+  html,
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background: var(--background);
+  }
+  header {
+    display: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  article,
+  section > div > div,
+  dl {
+    break-inside: avoid;
+  }
+}

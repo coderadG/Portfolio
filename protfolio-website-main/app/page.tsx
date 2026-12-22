@@ -1,10 +1,8 @@
-import { About } from "@/components/portfolio/about";
 import { Contact } from "@/components/portfolio/contact";
 import { Education } from "@/components/portfolio/education";
 import { Experience } from "@/components/portfolio/experience";
 import { Hero } from "@/components/portfolio/hero";
 import { Involvement } from "@/components/portfolio/involvement";
-import { Journey } from "@/components/portfolio/journey";
 import { Navbar } from "@/components/portfolio/navbar";
 import { Projects } from "@/components/portfolio/projects";
 import { Skills } from "@/components/portfolio/skills";
@@ -17,8 +15,6 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Journey />
         <Experience />
         <Projects />
         <Skills />

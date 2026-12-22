@@ -9,7 +9,6 @@ export function Involvement() {
       id="involvement"
       eyebrow="Involvement"
       title="Leadership & recognition"
-      description="Campus roles where I teach, organize, and serve — and the scholarships that backed the journey."
     >
       <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
         <div>
