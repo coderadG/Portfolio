@@ -16,6 +16,8 @@ export const profile = {
   socials: {
     github: "https://github.com/coderadG",
     linkedin: "https://www.linkedin.com/in/25-radhika-goel/",
+    leetcode: "https://leetcode.com/u/coderadG/",
+    codeforces: "https://codeforces.com/profile/coderadG",
   },
 };
 

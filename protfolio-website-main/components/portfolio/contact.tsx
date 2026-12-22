@@ -5,13 +5,15 @@ import { Check, Copy, FileText, Mail } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { profile } from "@/lib/data";
 import { cn } from "@/lib/utils";
-import { GithubIcon, LinkedinIcon } from "./brand-icons";
+import { CodeforcesIcon, GithubIcon, LeetcodeIcon, LinkedinIcon } from "./brand-icons";
 import { Reveal } from "./reveal";
 import { Section } from "./section";
 
 const links = [
   { label: "LinkedIn", href: profile.socials.linkedin, Icon: LinkedinIcon },
   { label: "GitHub", href: profile.socials.github, Icon: GithubIcon },
+  { label: "LeetCode", href: profile.socials.leetcode, Icon: LeetcodeIcon },
+  { label: "Codeforces", href: profile.socials.codeforces, Icon: CodeforcesIcon },
   { label: "Résumé", href: profile.resumeUrl, Icon: FileText },
 ];
 

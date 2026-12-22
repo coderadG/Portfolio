@@ -4,11 +4,13 @@ import { buttonVariants } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { profile, stats } from "@/lib/data";
 import { cn } from "@/lib/utils";
-import { GithubIcon, LinkedinIcon } from "./brand-icons";
+import { CodeforcesIcon, GithubIcon, LeetcodeIcon, LinkedinIcon } from "./brand-icons";
 
 const socialLinks = [
   { label: "GitHub", href: profile.socials.github, Icon: GithubIcon },
   { label: "LinkedIn", href: profile.socials.linkedin, Icon: LinkedinIcon },
+  { label: "LeetCode", href: profile.socials.leetcode, Icon: LeetcodeIcon },
+  { label: "Codeforces", href: profile.socials.codeforces, Icon: CodeforcesIcon },
 ];
 
 export function Hero() {
