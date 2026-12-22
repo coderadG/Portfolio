@@ -1,56 +1,49 @@
-import Navbar from "./components/navbar";
-import About from "./components/sections/about";
-import Contact from "./components/sections/contact";
-import Projects from "./components/sections/projects";
-import Skills from "./components/sections/skills";
-import Blogs from "./components/sections/blogs";
-import styles from "./page.module.css";
-import Experience from "./components/sections/experience";
-
+import { About } from "@/components/portfolio/about";
+import { Contact } from "@/components/portfolio/contact";
+import { Education } from "@/components/portfolio/education";
+import { Experience } from "@/components/portfolio/experience";
+import { Hero } from "@/components/portfolio/hero";
+import { Involvement } from "@/components/portfolio/involvement";
+import { Journey } from "@/components/portfolio/journey";
+import { Navbar } from "@/components/portfolio/navbar";
+import { Projects } from "@/components/portfolio/projects";
+import { Skills } from "@/components/portfolio/skills";
+import { GithubIcon, LinkedinIcon } from "@/components/portfolio/brand-icons";
+import { profile } from "@/lib/data";
 
 export default function Home() {
   return (
-    <div>
+    <>
       <Navbar />
-      <div id="home" className={styles.about}>
-          <div className={styles.circle2}></div>
-          <div className={styles.circle3}></div>
-          <div className={styles.circle4}></div>
-          <div className={styles.circle5}></div>
-          <div className={styles.hexagon}></div>
-          <div className={styles.diamond}></div>
-          <div className={styles.star}></div>
-          <div className={styles.pentagon}></div>
-          <div className={styles.octagon}></div>
-          <div className={styles.rhombus}></div>
-          <div className={styles.intro}>
-              <h1 className={styles.greeting}>
-                  Hi, I&apos;m
-              </h1>
-              <button className={styles.nameButton}>
-                  <span className={styles.nameText}>Radhika Goel</span>
-              </button>
+      <main>
+        <Hero />
+        <About />
+        <Journey />
+        <Experience />
+        <Projects />
+        <Skills />
+        <Involvement />
+        <Education />
+        <Contact />
+      </main>
+      <footer className="border-t border-border">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:px-8">
+          <p>
+            © {new Date().getFullYear()} {profile.name}. Designed & built with Next.js.
+          </p>
+          <div className="flex items-center gap-4">
+            <a href={profile.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="transition-colors hover:text-foreground">
+              <GithubIcon className="size-4" />
+            </a>
+            <a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="transition-colors hover:text-foreground">
+              <LinkedinIcon className="size-4" />
+            </a>
+            <a href="#top" className="transition-colors hover:text-foreground">
+              Back to top ↑
+            </a>
           </div>
-          <div className={styles.description}>
-            <p>
-                An aspiring software developer with a passion for building scalable applications and modern AI-powered solutions.
-            </p>
-          </div>
-          <a 
-              href="https://drive.google.com/file/d/1NACishxUTLTgStXqxHvre67oFN2yB90x/view?usp=drivesdk" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className={styles.resumeButton}
-          >
-              📄 View Resume
-          </a>
-      </div>
-      <About />
-      <Experience />
-      <Skills />
-      <Projects />
-      <Blogs />
-      <Contact />
-    </div>
+        </div>
+      </footer>
+    </>
   );
 }
