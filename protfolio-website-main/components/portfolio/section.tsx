@@ -18,7 +18,7 @@ export function Section({
   className?: string;
 }) {
   return (
-    <section id={id} className={cn("py-12 sm:py-16", className)}>
+    <section id={id} className={cn("py-16 sm:py-24", className)}>
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal className="mb-10 max-w-2xl sm:mb-14">
           <p className="font-mono text-xs tracking-[0.2em] text-brand uppercase">{eyebrow}</p>

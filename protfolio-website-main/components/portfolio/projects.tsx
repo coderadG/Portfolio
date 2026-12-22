@@ -75,6 +75,7 @@ export function Projects() {
       id="projects"
       eyebrow="Projects"
       title="Things I've built"
+      description="Speech AI, low-latency C++, networking, agentic LLM apps, and full-stack web."
     >
       <div className="grid gap-6 md:grid-cols-2">
         {projects.map((project, i) => (
@@ -131,22 +132,32 @@ export function Projects() {
 
       <Reveal className="mt-14">
         <h3 className="mb-5 text-sm font-medium text-muted-foreground">Also built</h3>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2">
           {moreProjects.map((p) => {
             const body = (
               <>
-                <h4 className="font-semibold">
-                  {p.title}
-                  {p.href && (
-                    <ArrowUpRight className="ml-1 inline size-4 text-muted-foreground transition-colors group-hover:text-brand" />
-                  )}
-                </h4>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                  <h4 className="font-semibold">
+                    {p.title}
+                    {p.href && (
+                      <ArrowUpRight className="ml-1 inline size-4 text-muted-foreground transition-colors group-hover:text-brand" />
+                    )}
+                  </h4>
+                  <span className="font-mono text-xs text-muted-foreground">{p.period}</span>
+                </div>
                 <p className="text-xs text-brand">{p.kind}</p>
-                <p className="mt-2 text-sm leading-relaxed text-foreground/75">{p.summary}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.summary}</p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {p.stack.map((s) => (
+                    <Badge key={s} variant="outline" className="font-mono text-[11px] font-normal">
+                      {s}
+                    </Badge>
+                  ))}
+                </div>
               </>
             );
             const cls = cn(
-              "group block h-full rounded-2xl border border-border bg-card/40 p-4",
+              "group block h-full rounded-2xl border border-border bg-card/40 p-5",
               p.href && "transition-colors hover:border-brand/40",
             );
             return p.href ? (

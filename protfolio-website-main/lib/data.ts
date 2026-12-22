@@ -6,7 +6,7 @@ export const profile = {
   role: "Software Engineer",
   headline: "B.Tech EE · IIT Delhi · Incoming intern at Texas Instruments",
   tagline:
-    "I work on problems where milliseconds and accuracy both matter: streaming speech translation that gets phone numbers right, voice packets recovered before their playout deadline, and C++ order matching.",
+    "Electrical Engineering undergrad at IIT Delhi working across speech AI, low-latency C++ systems, edge-AI, and full-stack apps.",
   location: "IIT Delhi, India",
   email: "radhikagoel477@gmail.com",
   availability: "Email is the fastest way to reach me.",
@@ -26,6 +26,27 @@ export const stats = [
   { value: "2nd of 45+", label: "Texas Instruments WiSH edge-AI challenge" },
   { value: "Top 1.5%", label: "Google India Big Code Challenge" },
   { value: "Top 75", label: "of 18,000+ applicants, NXP Women in Tech" },
+];
+
+export const about = {
+  paragraphs: [
+    "I'm an Electrical Engineering undergraduate at IIT Delhi who likes problems where the details matter: shaving microseconds off an order book, recovering voice packets before a playout deadline, or teaching a speech model to get phone numbers right.",
+    "I've built edge-AI traffic control on TI hardware, fine-tuned a streaming Hindi→English speech translation model that won bronze at Inter-IIT 15.0, and shipped agentic and full-stack apps. Outside of that I coordinate DevClub and the Electrical Engineering Society, and serve as Technical Secretary of Himadri House.",
+  ],
+  now: [
+    { label: "Next", value: "Digital Intern at Texas Instruments, summer 2027" },
+    { label: "Exploring", value: "Streaming speech models and LLM fine-tuning" },
+    { label: "Leading", value: "DevClub & EES coordinator at IIT Delhi" },
+  ],
+};
+
+export const journey = [
+  { date: "2024", title: "Joined IIT Delhi", detail: "JEE Advanced AIR 4925; Reliance Foundation and FFE scholar." },
+  { date: "2025", title: "NXP Women in Tech", detail: "Selected among the top 75 of 18,000+ applicants." },
+  { date: "2025", title: "Coordinator, DevClub & EES", detail: "Running workshops and mentorship for 1,000+ students." },
+  { date: "May 2026", title: "TI WiSH, 2nd of 45+", detail: "Edge-AI traffic control on the TDA4VM at Texas Instruments." },
+  { date: "Dec 2026", title: "Inter-IIT 15.0 Bronze", detail: "Streaming Hindi→English speech translation for Sarvam AI." },
+  { date: "May 2027", title: "Digital Intern, TI", detail: "Joining Texas Instruments India for the summer.", upcoming: true },
 ];
 
 export type Experience = {
@@ -156,49 +177,129 @@ export const projects: Project[] = [
 export type MiniProject = {
   title: string;
   kind: string;
+  period: string;
   summary: string;
+  stack: string[];
   href?: string;
 };
 
 export const moreProjects: MiniProject[] = [
   {
     title: "ChatIITD",
-    kind: "Agentic RAG · FastAPI, Qdrant",
-    summary: "Answers IIT Delhi academic-rule and course questions across 17 programme structures, combining vector search with SQL lookups.",
+    kind: "Agentic RAG assistant",
+    period: "Sep – Oct 2025",
+    summary:
+      "Answers IIT Delhi academic-rule and course questions across 17 programme structures, combining Qdrant vector search with SQL lookups behind a FastAPI backend.",
+    stack: ["FastAPI", "Qdrant", "SQL", "Docker"],
     href: "https://github.com/coderadG/ChatIITD-backend",
   },
   {
+    title: "Multi-Agent LLM Assistant",
+    kind: "LangChain · CSoT 2025",
+    period: "May – Jun 2025",
+    summary:
+      "Groq generates answers and Gemini verifies them before output, with schema validation and fallbacks; ~2 s average latency across 50+ test queries.",
+    stack: ["Python", "LangChain", "Groq", "Gemini"],
+    href: "https://github.com/coderadG/Gen-ai-",
+  },
+  {
+    title: "Artemis",
+    kind: "Android · Inter-IIT Tech Meet 14.0",
+    period: "Nov – Dec 2025",
+    summary:
+      "AI-powered Android image editor for Adobe's problem statement. Built the Jetpack Compose editor with zoom, rotation, and mirroring on MVVM state.",
+    stack: ["Kotlin", "Jetpack Compose", "MVVM"],
+    href: "https://github.com/coderadG/Artemis",
+  },
+  {
     title: "DTMF Keypad Generator",
-    kind: "Embedded C · MSPM0",
-    summary: "Telephone keypad tones on a 1-bit speaker pin, using a trig identity instead of sin(), lookup tables, or an FPU.",
+    kind: "Embedded C",
+    period: "2026",
+    summary:
+      "Telephone keypad tones on a 1-bit speaker pin of an MSPM0 microcontroller. A trig identity reduces each tone to the sign of two phase counters — no sin(), no lookup table, no FPU.",
+    stack: ["C", "MSPM0", "DSP"],
     href: "https://github.com/coderadG/dtmf-generator",
   },
   {
     title: "I2C Master Controller",
     kind: "Verilog · Team project",
-    summary: "RTL design and verification of a configurable I2C master with a testbench, slave model, and scoreboard.",
+    period: "2026",
+    summary:
+      "RTL design and verification of a configurable I2C master, with a testbench, slave model, and scoreboard simulated in Icarus Verilog and GTKWave.",
+    stack: ["Verilog", "RTL", "GTKWave"],
     href: "https://github.com/coderadG/i2c_master_project",
-  },
-  {
-    title: "Multi-Agent LLM Assistant",
-    kind: "LangChain · Groq, Gemini",
-    summary: "One model answers and another verifies before output, with schema validation and fallbacks; ~2 s average latency.",
-    href: "https://github.com/coderadG/Gen-ai-",
-  },
-  {
-    title: "Artemis",
-    kind: "Android · Inter-IIT 14.0",
-    summary: "Built the Jetpack Compose editor (zoom, rotation, mirroring) for an AI-powered image editing app on Adobe's problem statement.",
-    href: "https://github.com/coderadG/Artemis",
   },
 ];
 
-export const skillGroups: { title: string; skills: string[] }[] = [
-  { title: "Languages", skills: ["C / C++", "Python", "Verilog", "JavaScript", "Kotlin"] },
-  { title: "ML / AI", skills: ["PyTorch", "LLM fine-tuning (SFT, GRPO)", "Reinforcement learning", "RAG", "Hugging Face"] },
-  { title: "Speech & signals", skills: ["Streaming speech translation", "CTC forced alignment", "ASR / TTS", "DSP", "Forward error correction"] },
-  { title: "Systems & web", skills: ["UDP / WebSockets", "Multithreading", "FastAPI", "React / Next.js", "Node.js"] },
-  { title: "Infra & tools", skills: ["Docker", "Linux", "Git", "AWS / GCP", "Qdrant", "MongoDB"] },
+const devicon = (path: string) => `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${path}`;
+
+export type Skill = { name: string; icon?: string; invert?: boolean };
+
+export const skillGroups: { title: string; skills: Skill[] }[] = [
+  {
+    title: "Languages",
+    skills: [
+      { name: "Python", icon: devicon("python/python-original.svg") },
+      { name: "C / C++", icon: devicon("cplusplus/cplusplus-original.svg") },
+      { name: "JavaScript", icon: devicon("javascript/javascript-original.svg") },
+      { name: "Kotlin", icon: devicon("kotlin/kotlin-original.svg") },
+      { name: "Verilog" },
+    ],
+  },
+  {
+    title: "ML / AI",
+    skills: [
+      { name: "PyTorch", icon: devicon("pytorch/pytorch-original.svg") },
+      { name: "Hugging Face" },
+      { name: "LLM Fine-Tuning (SFT, GRPO)" },
+      { name: "Reinforcement Learning" },
+      { name: "RAG" },
+      { name: "LangChain" },
+    ],
+  },
+  {
+    title: "Speech & Signals",
+    skills: [
+      { name: "ASR" },
+      { name: "TTS" },
+      { name: "CTC Forced Alignment" },
+      { name: "Speech Translation" },
+      { name: "DSP" },
+      { name: "Forward Error Correction" },
+    ],
+  },
+  {
+    title: "Frameworks",
+    skills: [
+      { name: "React", icon: devicon("react/react-original.svg") },
+      { name: "Node.js", icon: devicon("nodejs/nodejs-original.svg") },
+      { name: "Express", icon: devicon("express/express-original.svg"), invert: true },
+      { name: "FastAPI", icon: devicon("fastapi/fastapi-original.svg") },
+      { name: "Jetpack Compose", icon: devicon("jetpackcompose/jetpackcompose-original.svg") },
+    ],
+  },
+  {
+    title: "Data & Cloud",
+    skills: [
+      { name: "Qdrant" },
+      { name: "MongoDB", icon: devicon("mongodb/mongodb-original.svg") },
+      { name: "Firebase", icon: devicon("firebase/firebase-original.svg") },
+      { name: "GCP", icon: devicon("googlecloud/googlecloud-original.svg") },
+      { name: "Oracle Cloud", icon: devicon("oracle/oracle-original.svg") },
+      { name: "AWS" },
+    ],
+  },
+  {
+    title: "Tools",
+    skills: [
+      { name: "Git", icon: devicon("git/git-original.svg") },
+      { name: "Linux", icon: devicon("linux/linux-original.svg") },
+      { name: "Docker", icon: devicon("docker/docker-original.svg") },
+      { name: "WebSockets" },
+      { name: "REST APIs" },
+      { name: "Postman", icon: devicon("postman/postman-original.svg") },
+    ],
+  },
 ];
 
 export const leadership = [
@@ -264,10 +365,16 @@ export const education = {
       "Signals & Systems",
     ],
   },
-  entrance: "JEE Advanced 2024: AIR 4925, top 2.8% of 180,000+ candidates",
+  milestones: [
+    { title: "JEE Advanced", year: "2024", result: "AIR 4925", note: "top 2.8% of 180,000+ candidates" },
+    { title: "JEE Main", year: "2024", result: "99.33 %ile", note: "top 0.67% of 1.4 million+ candidates" },
+    { title: "Class XII (CBSE)", year: "2024", result: "98.8%", note: "District topper · Vardhman Academy, Meerut" },
+    { title: "Class X (CBSE)", year: "2022", result: "99.4%", note: "Vardhman Academy, Meerut" },
+  ],
 };
 
 export const navItems = [
+  { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },

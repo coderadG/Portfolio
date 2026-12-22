@@ -8,23 +8,23 @@ Personal portfolio of **Radhika Goel**, an Electrical Engineering undergraduate 
 
 ## What's on the site
 
-- **Hero:** headline, résumé link, and four results up front (Inter-IIT bronze, 2nd of 45+ at TI WiSH, top 1.5% in Google's Big Code Challenge, NXP Women in Tech).
-- **Experience:** Texas Instruments WiSH program and the incoming Digital Internship.
-- **Projects:** four featured cards:
+- **Journey:** a numbered timeline from joining IIT Delhi to the upcoming TI internship.
+- **Experience:** Texas Instruments WiSH program (2nd of 45+ teams) and the incoming Digital Internship.
+- **Projects:**
   - Streaming Hindi→English speech translation (Inter-IIT 15.0 bronze), with a live demo.
   - Real-time voice packet recovery with Reed–Solomon FEC.
   - A C++ limit order book engine.
   - The EES IIT Delhi website, built solo.
-  - Plus a short "Also built" list: ChatIITD, a DTMF generator, an I2C controller, a multi-agent LLM assistant, and Artemis.
-- **Skills:** a compact grouped list.
-- **Involvement:** DevClub, the Electrical Engineering Society, Himadri House, and scholarships.
-- **Education and contact:** IIT Delhi, and email, LinkedIn, GitHub, and résumé links.
+  - Smaller projects: ChatIITD, a DTMF generator, an I2C controller, a multi-agent LLM assistant, and Artemis.
+- **Skills:** languages, ML/AI, speech and signals, frameworks, data and cloud, and tools.
+- **Involvement:** DevClub, the Electrical Engineering Society, Himadri House, and honors and scholarships.
+- **Education and contact:** IIT Delhi, exam results, and a contact form that opens the visitor's email app.
 
 ## Tech stack
 
 - [Next.js 16](https://nextjs.org) (App Router) with TypeScript
 - [Tailwind CSS v4](https://tailwindcss.com) and [shadcn/ui](https://ui.shadcn.com) components
-- [Lucide](https://lucide.dev) icons
+- [Lucide](https://lucide.dev) and [Devicon](https://devicon.dev) icons
 - Geist fonts via `next/font`
 
 The page is fully static, with no backend, database, or API keys.
@@ -50,10 +50,10 @@ npm run typecheck  # TypeScript
 
 ## Updating content
 
-All text is in [`protfolio-website-main/lib/data.ts`](protfolio-website-main/lib/data.ts): profile and links, stats, experience, projects, skills, leadership, honors, and education. Edit that file and the page updates; the components don't need changes.
+All text is in [`protfolio-website-main/lib/data.ts`](protfolio-website-main/lib/data.ts): profile and links, stats, journey, experience, projects, skills, leadership, honors, and education. Edit that file and the page updates; the components don't need changes.
 
 - **New project:** add an entry to `projects` (featured cards) or `moreProjects` (the "Also built" row). For featured cards, `icon` picks the cover glyph, `hue` (0–360) tints the cover, and `badge`/`award` add a tag such as "Bronze medal".
-- **New skill:** add a name to a group in `skillGroups`.
+- **New skill:** add `{ name, icon? }` to a group in `skillGroups`. `icon` is any Devicon SVG URL; skills without one get a built-in icon.
 - **Resume:** update `profile.resumeUrl`.
 - **Photo:** replace `public/images/radhika.jpg` (a portrait, about 4:5).
 - **Link preview card:** `public/og.jpg` (1200×630).
@@ -63,7 +63,7 @@ All text is in [`protfolio-website-main/lib/data.ts`](protfolio-website-main/lib
 ```
 protfolio-website-main/
   app/                   layout, page, and global theme (globals.css)
-  components/portfolio/  page sections: hero, experience, projects, …
+  components/portfolio/  page sections: hero, journey, experience, projects, …
   components/ui/         shadcn/ui primitives
   lib/data.ts            all site content
   public/                favicon, photo, and link preview card
