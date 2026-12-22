@@ -338,6 +338,12 @@ export const honors = [
     detail: "Team-challenge finalist; one of 90 participants chosen from 300+ applicants.",
   },
   {
+    title: "Notable Contribution Award",
+    org: "Electrical Engineering Society, IIT Delhi",
+    year: "2026",
+    detail: "Presented by the Head of the Electrical Engineering Department for contributions to the society in 2025–26.",
+  },
+  {
     title: "Reliance Foundation Scholar",
     org: "Reliance Foundation",
     year: "2024",
