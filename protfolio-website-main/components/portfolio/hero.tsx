@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight, FileText, MapPin } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { profile, stats } from "@/lib/data";
@@ -26,7 +26,7 @@ export function Hero() {
       />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-14">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
           <div className="animate-in duration-700 fade-in slide-in-from-bottom-4">
             <p className="font-mono text-xs tracking-wider text-brand uppercase sm:text-sm">{profile.headline}</p>
             <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">{profile.name}</h1>
@@ -64,16 +64,25 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative mx-auto hidden w-56 animate-in delay-150 duration-700 fade-in zoom-in-95 sm:block lg:w-64">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-border bg-card shadow-2xl shadow-black/40">
+          <div className="relative mx-auto w-full max-w-[340px] animate-in delay-150 duration-700 fade-in zoom-in-95 lg:max-w-[400px] lg:justify-self-end">
+            <div
+              aria-hidden
+              className="absolute -inset-4 rotate-3 rounded-[2rem] border border-brand/20 bg-brand/5"
+            />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-2xl shadow-black/40">
               <Image
                 src={profile.photo}
                 alt={`Portrait of ${profile.name}`}
                 fill
                 priority
-                sizes="256px"
+                sizes="(min-width: 1024px) 420px, 340px"
                 className="object-cover object-top"
               />
+              <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
+              <div className="absolute bottom-4 left-4 flex items-center gap-1.5 rounded-full bg-black/50 px-3 py-1.5 text-xs text-white/90 backdrop-blur">
+                <MapPin className="size-3.5" />
+                {profile.location}
+              </div>
             </div>
           </div>
         </div>
