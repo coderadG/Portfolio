@@ -344,6 +344,12 @@ export const honors = [
     detail: "Presented by the Head of the Electrical Engineering Department for contributions to the society in 2025–26.",
   },
   {
+    title: "NXP Women in Tech Scholar",
+    org: "NXP India",
+    year: "2025",
+    detail: "Selected among the top 75 from 18,000+ applicants for technical excellence.",
+  },
+  {
     title: "Reliance Foundation Scholar",
     org: "Reliance Foundation",
     year: "2024",
