@@ -112,7 +112,13 @@ export const projects: Project[] = [
     ],
     icon: "speech",
     hue: 30,
-    links: [],
+    links: [
+      {
+        label: "Live demo",
+        href: "https://cobalt-meadow-6464.centralindia.cloudapp.azure.com/pilot/s2s_demo/#evl-nere_0043",
+        type: "live",
+      },
+    ],
   },
   {
     title: "EES IIT Delhi Website",
