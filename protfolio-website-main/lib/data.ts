@@ -133,7 +133,7 @@ export const projects: Project[] = [
     highlights: [
       "RS(5,3) forward error correction: every 3 frames ship as 5 packets, and any 2 losses or late arrivals per block are rebuilt without a retransmission round trip",
       "Under 1% frame loss on both test networks (raw loss up to 5.4%) at 60 ms and 110 ms playout delay, using 1.73× bandwidth",
-      "Decoder verified byte-exact on every recoverable erasure pattern (up to 2 of 5 packets) across 3,200 randomized trials",
+      "Decoder verified byte-exact on all 3,200 erasure patterns",
     ],
     icon: "signal",
     hue: 200,
@@ -186,7 +186,7 @@ export type MiniProject = {
 export const moreProjects: MiniProject[] = [
   {
     title: "ChatIITD",
-    kind: "Agentic RAG assistant",
+    kind: "Agentic RAG · Team project",
     period: "Sep – Oct 2025",
     summary:
       "Answers IIT Delhi academic-rule and course questions across 17 programme structures, combining Qdrant vector search with SQL lookups behind a FastAPI backend.",
@@ -198,7 +198,7 @@ export const moreProjects: MiniProject[] = [
     kind: "LangChain · CSoT 2025",
     period: "May – Jun 2025",
     summary:
-      "Groq generates answers and Gemini verifies them before output, with schema validation and fallbacks; ~2 s average latency across 50+ test queries.",
+      "A Groq-hosted Llama model answers each question, and a Gemini model reviews the answer when asked to double-check it. A second script turns LLM replies into schema-validated JSON, repairing invalid output.",
     stack: ["Python", "LangChain", "Groq", "Gemini"],
     href: "https://github.com/coderadG/Gen-ai-",
   },
@@ -225,7 +225,7 @@ export const moreProjects: MiniProject[] = [
     kind: "Verilog · Team project",
     period: "2026",
     summary:
-      "RTL design and verification of a configurable I2C master, with a testbench, slave model, and scoreboard simulated in Icarus Verilog and GTKWave.",
+      "NXP Women in Tech team project. Wrote the project synopsis, then built the byte-level controller: a finite-state machine that sequences each I2C read or write, checks the slave's acknowledgements, and its self-checking testbench.",
     stack: ["Verilog", "RTL", "GTKWave"],
     href: "https://github.com/coderadG/i2c_master_project",
   },
